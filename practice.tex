@@ -1,0 +1,842 @@
+\documentclass[a4paper, 12pt]{extreport}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{arrows.meta}
+
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tempora}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{indentfirst}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{float}
+
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.25cm, itemindent=0.65cm}
+\setlist[enumerate]{leftmargin=1.25cm, itemindent=0.55cm}
+
+\lstset{
+	extendedchars=true,
+	inputencoding=utf8
+}
+
+\newcommand{\ssr}[1]{%
+	\begin{center}
+		\LARGE\bfseries #1
+	\end{center}%
+	\addcontentsline{toc}{chapter}{#1}%
+}
+
+\makeatletter
+\renewcommand\LARGE{\@setfontsize\LARGE{22pt}{20}}
+\renewcommand\Large{\@setfontsize\Large{20pt}{20}}
+\renewcommand\large{\@setfontsize\large{16pt}{20}}
+\makeatother
+
+\titleformat{\chapter}[block]{\hspace{\parindent}\large\bfseries}{\thechapter}{0.5em}{\large\bfseries\raggedright}
+\titleformat{name=\chapter,numberless}[block]{\hspace{\parindent}}{}{0pt}{\large\bfseries\centering}
+\titleformat{\section}[block]{\hspace{\parindent}\large\bfseries}{\thesection}{0.5em}{\large\bfseries\raggedright}
+\titleformat{\subsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
+\titleformat{\subsubsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
+\titlespacing{\chapter}{12.5mm}{-22pt}{10pt}
+\titlespacing{\section}{12.5mm}{10pt}{10pt}
+\titlespacing{\subsection}{12.5mm}{10pt}{10pt}
+\titlespacing{\subsubsection}{12.5mm}{10pt}{10pt}
+
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+
+\addto\captionsrussian{%
+	\renewcommand{\bibname}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}%
+}
+
+\geometry{left=30mm,right=10mm,top=20mm,bottom=20mm}
+\onehalfspacing
+\linespread{1.3}
+\parindent=1.25cm
+
+\renewcommand{\theenumi}{\arabic{enumi}}
+\renewcommand{\labelenumi}{\arabic{enumi})}
+\renewcommand{\theenumii}{.\arabic{enumii}}
+\renewcommand{\labelenumii}{\asbuk{enumii})}
+\renewcommand{\theenumiii}{.\arabic{enumiii}}
+\renewcommand{\labelenumiii}{\arabic{enumi}.\arabic{enumii}.\arabic{enumiii}.}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\DeclareCaptionLabelSeparator{dash}{~---~}
+\captionsetup{labelsep=dash}
+\captionsetup[figure]{justification=centering,labelsep=dash}
+\captionsetup[table]{labelsep=dash,justification=raggedright,singlelinecheck=off}
+
+\graphicspath{{images/}}
+
+\def\labelitemi{---}
+
+\frenchspacing
+
+\begin{document}
+		
+	\setcounter{page}{2}
+	\def\contentsname{\begin{center}СОДЕРЖАНИЕ\end{center}}
+	\tableofcontents
+	\newpage
+	
+	\ssr{ВВЕДЕНИЕ}
+	
+	В линейной алгебре центральное место занимает исследование систем линейных алгебраических уравнений (\textbf{СЛАУ}), представляющих фундаментальный интерес как в теоретическом, так и в прикладном аспектах. Уравнение вида $A\mathbf{x} = \mathbf{b}$, где $A \in \mathbb{R}^{m \times n}$ --- заданная матрица коэффициентов, $\mathbf{b} \in \mathbb{R}^{m}$ --- вектор правых частей, а $\mathbf{x} \in \mathbb{R}^{n}$ --- искомый вектор неизвестных, образует основу для математического моделирования многочисленных физических, инженерных и экономических процессов[cite: 2788]. Полное описание множества всех решений данного уравнения требует систематического анализа свойств матрицы $A$ и её структурных характеристик[cite: 2789].
+	
+	Критическое значение для понимания природы решений имеют такие понятия, как ранг матрицы, фундаментальная система решений соответствующей однородной системы $A\mathbf{x} = \mathbf{0}$, а также условия совместности исходной неоднородной системы[cite: 2790]. Теорема Кронекера --- Капелли устанавливает необходимое и достаточное условие существования решений, в то время как структура общего решения описывается как сумма частного решения неоднородной системы и общего решения соответствующей однородной системы[cite: 2791].
+	
+	В рамках данной работы предстоит дать строгое математическое описание множества всех решений уравнения $A\mathbf{x} = \mathbf{b}$ в зависимости от соотношения между рангом матрицы $A$ и размерностями пространств, а также проанализировать возможные случаи: единственное решение, бесконечное множество решений или отсутствие решений[cite: 2792].
+	
+	\textbf{Цель работы} --- исследовать структуру множества решений системы линейных уравнений $A\mathbf{x} = \mathbf{b}$ и описать условия существования решений в зависимости от свойств матрицы $A$ и вектора $\mathbf{b}$[cite: 2793].
+	
+	Для достижения поставленной цели необходимо выполнить следующие задачи:
+	\begin{enumerate}
+		\item представить математическую формулировку задачи[cite: 2794];
+		\item дать основные определения терминов, использованных при решении, и краткое теоретическое введение, связанное с поставленной задачей[cite: 2795];
+		\item при необходимости сопроводить пояснения простыми рисунками, выполненными средствами \LaTeX[cite: 2796];
+		\item записать и проверить условия существования решения, сопровождая их необходимыми комментариями[cite: 2796];
+		\item привести основные шаги решения, пояснив выполненные преобразования[cite: 2797];
+		\item найти ортонормированный базис пространства столбцов $\operatorname{col}(A)$ матрицы $A$[cite: 2797];
+		\item средствами \TeX\ построить два линейно независимых вектора-решения $x_1, x_2$, любой базис ядра матрицы $A$, а также всё множество решений на одном рисунке[cite: 2798];
+		\item привести листинг исходного кода в системе \LaTeX[cite: 2799].
+	\end{enumerate}
+	
+	\newpage
+	
+	\chapter{Теоретические сведения}
+	
+	\section{Основные определения и теоремы}
+	
+	\textbf{Определение 1.} Системой линейных алгебраических уравнений (СЛАУ) называется система вида:
+	\begin{equation}
+	\begin{cases}
+		a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\
+		a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
+		\vdots \\
+		a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+	\end{cases}
+	\end{equation}
+	
+	Матричная форма записи:
+	\begin{equation}
+	Ax = b,
+	\end{equation}
+	где $A \in \mathbb{R}^{m \times n}$ --- матрица коэффициентов, $x \in \mathbb{R}^n$ --- вектор неизвестных, $b \in \mathbb{R}^m$ --- вектор правых частей:
+	\begin{equation}
+	A = \left(\begin{array}{ccc}
+		a_{11} & \ldots & a_{1n} \\
+		\vdots & & \vdots \\
+		a_{m1} & \ldots & a_{mn} \\
+	\end{array}\right), \quad 
+	x = \left(\begin{array}{c}
+		x_1 \\
+		\vdots \\
+		x_n \\
+	\end{array}\right), \quad 
+	b = 
+	\left(\begin{array}{c}
+		b_1 \\
+		\vdots \\
+		b_m \\
+	\end{array}\right)
+	\end{equation}
+	
+	\textbf{Определение 2.} Система называется:
+	\begin{itemize}
+		\item \textbf{совместной}, если существует хотя бы одно решение;
+		\item \textbf{несовместной}, если решений нет[cite: 2800];
+		\item \textbf{определённой}, если решение единственно[cite: 2801];
+		\item \textbf{неопределённой}, если существует бесконечно много решений[cite: 2801].
+	\end{itemize}
+	
+	\textbf{Определение 3.} Элементарные преобразования матрицы --- это такие преобразования матрицы, в результате которых сохраняется эквивалентность матриц[cite: 2802]. Таким образом, элементарные преобразования не изменяют множество решений системы линейных алгебраических уравнений, которую представляет эта матрица[cite: 2803]. Всего выделяют 3 типа элементарных преобразований:
+	\begin{itemize}
+		\item \textbf{тип I:} $R_i \leftrightarrow R_j$ --- перестановка строк[cite: 2804];
+		\item \textbf{тип II:} $R_i \rightarrow \alpha R_i$, $\alpha \neq 0$ --- умножение строки на число[cite: 2805];
+		\item \textbf{тип III:} $R_i \rightarrow R_i + \alpha R_j$ --- сложение строк[cite: 2806].
+	\end{itemize}
+	
+	\textbf{Определение 4.} Обозначение \(A \sim B\) указывает на то, что матрица \(A\) может быть получена из матрицы \(B\) путём элементарных преобразований (или наоборот)[cite: 2807]. 
+	
+	\textbf{Теорема об инвариантности ранга при элементарных преобразованиях.}
+	Если \(A \sim B\), то \(\mathrm{rang} A = \mathrm{rang} B\)[cite: 2808].
+	
+	\textbf{Теорема об эквивалентности систем уравнений при элементарных преобразованиях.} Система линейных алгебраических уравнений, полученная путём элементарных преобразований над исходной системой, эквивалентна ей[cite: 2809]. Две системы называются эквивалентными, если множества их решений совпадают[cite: 2810].
+	
+	\textbf{Определение 5.} Рангом матрицы $A$ (обозначение: $\text{rank}(A)$) называется максимальное число линейно независимых строк или столбцов[cite: 2810].
+	
+	\textbf{Определение 6.} Ядром матрицы называется множество решений однородной системы:
+	\begin{equation}
+	\text{ker}(A) = \{x \in \mathbb{R}^n \mid Ax = 0\}
+	\end{equation}
+	\par
+	Размерность ядра определяется формулой: $\dim(\text{ker}(A)) = n - \text{rank}(A)$[cite: 2811].
+	
+	\textbf{Теорема Кронекера-Капелли.} Система $Ax = b$ совместна тогда и только тогда, когда:
+	\begin{equation}
+	\text{rank}(A) = \text{rank}([A|b])
+	\end{equation}
+	где $[A|b]$ --- расширенная матрица системы \cite{lit1}[cite: 2812].
+	
+	\textbf{Теорема (Структура решений СЛАУ).} Если система совместна, то множество всех решений имеет вид:
+	\begin{equation}
+	x = x^* + x_0, \quad x_0 \in \text{ker}(A),
+	\end{equation}
+	где $x^*$ --- частное решение неоднородной системы[cite: 2813].
+	
+	\textbf{Определение 7.} Свободными переменными называются переменные, 
+	которые могут принимать произвольные значения в общем решении системы линейных уравнений[cite: 2814]. Количество свободных переменных равно разности между общим числом переменных и рангом матрицы системы:
+	\begin{equation}
+	n_{\text{своб}} = n - \text{rank}(A)
+	\end{equation}
+	\par
+	Остальные переменные называются \textbf{базисными} и выражаются через свободные переменные[cite: 2815].
+	
+	\textbf{Определение 8.} Система линейных уравнений называется однородной, 
+	если все свободные члены равны нулю:
+	\begin{equation}
+	Ax = 0
+	\end{equation}
+	\par
+	Однородная система всегда совместна, так как имеет хотя бы одно решение --- нулевое[cite: 2816].
+	
+	\textbf{Определение 9.} Система линейных уравнений называется неоднородной, 
+	если хотя бы один свободный член отличен от нуля:
+	\begin{equation}
+	Ax = b, \quad b \neq 0
+	\end{equation}
+	
+	\section{Классификация решений СЛАУ}
+	
+	В зависимости от соотношения рангов матрицы $A$ и расширенной матрицы $[A|b]$, а также от числа неизвестных, возможны три случая: [cite: 2817]
+	
+	\textbf{1. Единственное решение:} 
+	\begin{equation}
+	\text{rank}(A) = \text{rank}([A|b]) = n
+	\end{equation}
+	\par
+	Система совместна и определена. Матрица $A$ имеет полный ранг[cite: 2818].
+	
+	\textbf{2. Бесконечно много решений:} 
+	\begin{equation}
+	\text{rank}(A) = \text{rank}([A|b]) = r < n
+	\end{equation}
+	\par
+	Система совместна, но не определена[cite: 2819]. Количество свободных параметров в общем решении равно $n - r$[cite: 2820].
+	
+	\textbf{3. Нет решений:} 
+	\begin{equation}
+	\text{rank}(A) < \text{rank}([A|b])
+	\end{equation}
+	\par
+	Система несовместна[cite: 2820]. В ступенчатом виде этому соответствует строка вида\\ $(0\ 0\ \cdots\ 0\ |\ c)$, где $c \neq 0$[cite: 2821].
+	
+	Для однородной системы $Ax = 0$ всегда существует тривиальное решение $x = 0$[cite: 2822]. Нетривиальные решения существуют тогда и только тогда, когда $\text{rank}(A) < n$[cite: 2823].
+	
+	\section{Метод Гаусса решения СЛАУ}
+	
+	Метод Гаусса основан на последовательном исключении неизвестных и приведении системы к ступенчатому виду[cite: 2824]. Рассмотрим систему линейных алгебраических уравнений:
+	
+	\begin{equation}
+	\begin{cases}
+		a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\
+		a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\
+		\vdots \\
+		a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n = b_m
+	\end{cases}
+	\end{equation}
+	
+	Матричная форма системы:
+	\begin{equation}
+	Ax = b
+	\end{equation}
+	
+	При помощи элементарных преобразований над строками основную матрицу системы можно привести к ступенчатому виду:
+	
+	\begin{equation}
+	\left\{
+	\begin{array}{rcl}
+		\alpha_{1j_1}x_{j_1} + \alpha_{1j_2}x_{j_2} + \ldots + \alpha_{1j_r}x_{j_r} + \ldots + \alpha_{1j_n}x_{j_n} & = & \beta_1 \\
+		\alpha_{2j_2}x_{j_2} + \ldots + \alpha_{2j_r}x_{j_r} + \ldots + \alpha_{2j_n}x_{j_n} & = & \beta_2 \\
+		& \vdots & \\
+		\alpha_{rj_r}x_{j_r} + \ldots + \alpha_{rj_n}x_{j_n} & = & \beta_r \\
+		0 & = & \beta_{r+1} \\
+		& \vdots & \\
+		0 & = & \beta_m \\
+	\end{array}
+	\right.,
+	\end{equation}
+	где $\alpha_{1j_1}, \ldots, \alpha_{rj_r} \neq 0$[cite: 2825, 2826].
+	
+	Переменные $x_{j_1}, \ldots, x_{j_r}$ --- \textbf{базисные}, остальные --- \textbf{свободные}[cite: 2826]. 
+	
+	\textbf{Условие совместности:} если $\beta_i \neq 0$ для любого $i > r$, то система несовместна[cite: 2827]. Если $\beta_i = 0$ для всех $i > r$, то, перенося свободные переменные и деля каждое уравнение на коэффициент при главной переменной, получаем:
+	
+	\begin{equation}
+	\left\{
+	\begin{array}{rcl}
+		x_{j_1} + \widehat{\alpha}_{1j_2}x_{j_2} + \ldots + \widehat{\alpha}_{1j_r}x_{j_r} & = & \widehat{\beta}_1 - \widehat{\alpha}_{1j_{r+1}}x_{j_{r+1}} - \ldots - \widehat{\alpha}_{1j_n}x_{j_n} \\
+		x_{j_2} + \ldots + \widehat{\alpha}_{2j_r}x_{j_r} & = & \widehat{\beta}_2 - \widehat{\alpha}_{2j_{r+1}}x_{j_{r+1}} - \ldots - \widehat{\alpha}_{2j_n}x_{j_n} \\
+		& \vdots & \\
+		x_{j_r} & = & \widehat{\beta}_r - \widehat{\alpha}_{rj_{r+1}}x_{j_{r+1}} - \ldots - \widehat{\alpha}_{rj_n}x_{j_n} \\
+	\end{array}
+	\right.,
+	\end{equation}
+	где $\widehat{\beta}_i = \dfrac{\beta_i}{\alpha_{ij_i}}$, $\widehat{\alpha}_{ij_k} = \dfrac{\alpha_{ij_k}}{\alpha_{ij_i}}$[cite: 2828].
+	
+	Решение находится приданием всех возможных значений свободным переменным и определением главных переменных снизу вверх \cite{lit2}[cite: 2829].
+	
+	\section{Метод ортогонализации Грамма --- Шмидта}
+	\textbf{Определение 10.} Ортонормированный базис --- это базис, постояший из попарно ортогональных единичных векторов[cite: 2830]. 
+	\par
+	Метод ортогонализации Грама --- Шмидта преобразует последовательность линейно независимых векторов $ {a} _{1},\;\ldots ,\; {a} _{n}$ в ортонормированную систему векторов ${e}_{1},\;\ldots ,\; {e} _{n}$ так, что каждый вектор $ {e}_{i}$ --- линейная комбинация ${a} _{1},\;\ldots ,\;{a} _{i}$[cite: 2831].\par
+	Пусть имееются линейно независимые вектора ${a} _{1},\;\ldots ,\;{a} _{n}$ и пусть 
+	${proj} _{ {b} }\, {a}$ --- оператор проекции вектора \textbf{$a$} на вектор \textbf{ $b$}, определённый следующим образом:
+	\begin{equation}
+		{proj} _{{b} } {a} = \frac{\langle {a}, {b} \rangle}{\langle  {b},  {b} \rangle} b,
+	\end{equation}
+	где $\displaystyle \langle {a} , {b} \rangle $ — скалярное произведение векторов \textbf{$a$} и \textbf{$b$}[cite: 2832].
+	\par
+	Классический процесс Грамма --- Шмидта выполняется следующим образом:
+	\begin{itemize}
+		\item находим набор ортогональных линейно независимых векторов ${b} _{1},\;\ldots ,\; {b} _{n}$, в котором каждый вектор $b_k$ вычисляется по следующей формуле:
+		\begin{equation}
+			{b}_k = {a}_k - \sum_{j=1}^{k-1} {proj}_{{b}_j} {a}_k, \quad k = 1, 2, \dots, n
+		\end{equation}
+		\item далее на основе каждого вектора $ b_i$ получается вектор $e_i$ единичной длины, определенный как:
+		\begin{equation}
+			{e} _{i}={{b}_{i} \over \|{b}_{i}\|},
+		\end{equation}
+		где $\|{b}_{i}\|$ --- норма вектора ${b}_{i}$[cite: 2833, 2834, 2835].
+	\end{itemize}
+	\par
+	Таким образом, результат применения метода к последовательности векторов ${a} _{1},\;\ldots ,\; {a} _{n}$ --- система ортонормированных векторов ${e} _{1},\;\ldots ,\; {e} _{n}$[cite: 2835, 2836].
+	
+	\chapter{Постановка задачи}
+	Заданы матрица $A \in \mathbb{R}^{4 \times 3}$ и вектор $b \in \mathbb{R}^4$:
+	\begin{equation}
+	A = \begin{bmatrix}
+		-2 & 1 & 1 \\
+		0 & 2 & 6 \\
+		3 & 1 & 6 \\
+		0 & 1 & 3
+	\end{bmatrix}, \quad
+	b = \begin{pmatrix}
+		-1 \\
+		2 \\
+		4 \\
+		1
+	\end{pmatrix}
+	\end{equation}
+	
+	Требуется описать множество всех решений уравнения 
+	\begin{equation}
+		\label{ish}
+		Ax = b
+	\end{equation}
+	
+	\chapter{Решение системы}
+	\section{Проверка условия существавания решений}
+	С помощью элементарных преобразований приведем матрицу $A$ к ступенчатому виду:
+	\begin{align*}
+		A = 
+		\begin{bmatrix}
+			-2 & 1 & 1 \\
+			0 & 2 & 6 \\
+			3 & 1 & 6 \\
+			0 & 1 & 3
+		\end{bmatrix}
+		&\mathrel{\overset{\text{III + $\frac{3}{2}$I}}{\sim}}
+		\begin{bmatrix}
+			-2 & 1 & 1 \\
+			0 & 2 & 6 \\
+			0 & \frac{5}{2} & \frac{15}{2} \\
+			0 & 1 & 3
+		\end{bmatrix}
+		\mathrel{\overset{\substack{\text{III - $\frac{5}{4}$II} \\ \text{IV - $\frac{1}{2}$II}}}{\sim}}
+		\begin{bmatrix}
+			-2 & 1 & 1 \\
+			0 & 2 & 6 \\
+			0 & 0 & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+	\end{align*}
+	\begin{align*}
+		&\mathrel{\overset{\text{-$\frac{1}{2}$I}}{\sim}}
+		\begin{bmatrix}
+			1 & -\frac{1}{2} & -\frac{1}{2} \\
+			0 & 2 & 6 \\
+			0 & 0 & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+		\mathrel{\overset{\text{$\frac{1}{2}$II}}{\sim}}
+		\begin{bmatrix}
+			1 & -\frac{1}{2} & -\frac{1}{2} \\
+			0 & 1 & 3 \\
+			0 & 0 & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+		\mathrel{\overset{\text{I + $\frac{1}{2}$II}}{\sim}}
+		\begin{bmatrix}
+			1 & 0 & 1 \\
+			0 & 1 & 3 \\
+			0 & 0 & 0 \\
+			0 & 0 & 0
+		\end{bmatrix}
+	\end{align*}
+	
+	Составим расширенную матрицу системы $[A|b]$ и с помощью элементарных преобразований приведем ее к ступенчатом виду для последующего применения метода Гаусса[cite: 2837, 2838, 2839].
+	
+	\begin{align*}
+		[A|b] = 
+		\begin{bmatrix}
+			-2 & 1 & 1 & | & -1 \\
+			0 & 2 & 6 & | & 2 \\
+			3 & 1 & 6 & | & 4 \\
+			0 & 1 & 3 & | & 1
+		\end{bmatrix}
+		&\mathrel{\overset{\text{I + $\frac{2}{3}$III}}{\sim}}
+		\begin{bmatrix}
+			-2 & 1 & 1 & | & -1 \\
+			0 & 2 & 6 & | & 2 \\
+			0 & 2.5 & 7.5 & | & 2.5 \\
+			0 & 1 & 3 & | & 1
+		\end{bmatrix}
+	\end{align*}
+	\begin{align*}
+		&\mathrel{\overset{\substack{\text{III - $\frac{5}{4}$II} \\ \text{IV - $\frac{1}{2}$II}}}{\sim}}
+		\begin{bmatrix}
+			-2 & 1 & 1 & | & -1 \\
+			0 & 2 & 6 & | & 2 \\
+			0 & 0 & 0 & | & 0 \\
+			0 & 0 & 0 & | & 0
+		\end{bmatrix}
+		\mathrel{\overset{\text{$\frac{1}{2}$II}}{\sim}}
+		\begin{bmatrix}
+			-2 & 1 & 1 & | & -1 \\
+			0 & 1 & 3 & | & 1 \\
+			0 & 0 & 0 & | & 0 \\
+			0 & 0 & 0 & | & 0
+		\end{bmatrix}
+	\end{align*}
+	\begin{align*}
+		&\mathrel{\overset{\text{I - II}}{\sim}}
+		\begin{bmatrix}
+			-2 & 0 & -2 & | & -2 \\
+			0 & 1 & 3 & | & 1 \\
+			0 & 0 & 0 & | & 0 \\
+			0 & 0 & 0 & | & 0
+		\end{bmatrix}
+		\mathrel{\overset{\text{-$\frac{1}{2}$I}}{\sim}}
+		\begin{bmatrix}
+			1 & 0 & 1 & | & 1 \\
+			0 & 1 & 3 & | & 1 \\
+			0 & 0 & 0 & | & 0 \\
+			0 & 0 & 0 & | & 0
+		\end{bmatrix}
+	\end{align*}
+	\par
+	Количество ненулевых строк матриц $A$ и $[A|b]$ после преобразований одинаково, следовательно ранги исходных матриц $A$ и $[A|b]$ совпадают и равняются двум:
+	\begin{equation}
+		r = \text{rank}(A) = \text{rank}([A|b]) = 2
+	\end{equation}
+	\par
+	Таким образом, система совместна, но не определена, так как $r = 2$ и $n = 3$, следовательно $r < n$[cite: 2840, 2841, 2842, 2843, 2844, 2845, 2846, 2847, 2848, 2849, 2850, 2851]. Количество свободных параметров в общем решении равно $n - r = 1$ и система имеет бесконечно много решений[cite: 2852].
+	
+	\section{Ортогонализация базиса пространства столбцов}
+	Применим метод ортогонализации Грамма --- Шмидта к столбцам матрицы $A$[cite: 2853]. Обозначим столбцы матрицы $A$ как:
+	\begin{equation}
+	a_1 = \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix}, \quad
+	a_2 = \begin{pmatrix} 1 \\ 2 \\ 1 \\ 1 \end{pmatrix}, \quad
+	a_3 = \begin{pmatrix} 1 \\ 6 \\ 6 \\ 3 \end{pmatrix}
+	\end{equation}
+	
+	Ранг матрицы $A$ равен 2, поэтому выберем базис пространства столбцов $a_1$, $a_2$[cite: 2854]. Ортогонализируем эту систему векторов:
+	
+	\begin{equation}
+		b_1 = a_1 = \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix}, \quad
+		b_2 = a_2 - \frac{\langle a_2, b_1 \rangle}{\langle b_1, b_1 \rangle} b_1
+	\end{equation}
+	
+	Вычислим скалярные произведения:
+	\begin{equation}
+		\langle b_1, b_1 \rangle = (-2)^2 + 0^2 + 3^2 + 0^2 = 4 + 0 + 9 + 0 = 13
+	\end{equation}
+	\begin{equation}
+		\langle a_2, b_1 \rangle = 1 \cdot (-2) + 2 \cdot 0 + 1 \cdot 3 + 1 \cdot 0 = -2 + 0 + 3 + 0 = 1
+	\end{equation}
+	
+	Тогда:
+	\begin{equation}
+	b_2 = \begin{pmatrix} 1 \\ 2 \\ 1 \\ 1 \end{pmatrix} - \frac{1}{13} \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix} = 
+	\begin{pmatrix} 1 \\ 2 \\ 1 \\ 1 \end{pmatrix} - \begin{pmatrix} -\frac{2}{13} \\ 0 \\ \frac{3}{13} \\ 0 \end{pmatrix} = 
+	\begin{pmatrix} \frac{15}{13} \\ 2 \\ \frac{10}{13} \\ 1 \end{pmatrix}
+	\end{equation}
+	
+	Получили ортогональный базис пространства столбцов:
+	\begin{equation}
+	b_1 = \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix}, \quad
+	b_2 = \begin{pmatrix} \frac{15}{13} \\ 2 \\ \frac{10}{13} \\ 1 \end{pmatrix}
+	\end{equation}
+	
+	Нормируем векторы $b_1$ и $b_2$ для получения ортонормированного базиса:
+	\begin{equation}
+		e_1 = \frac{b_1}{\|b_1\|} = \frac{1}{\sqrt{13}} \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix}
+	\end{equation}
+	\begin{equation}
+		\|b_2\|^2 = \left(\frac{15}{13}\right)^2 + 2^2 + \left(\frac{10}{13}\right)^2 + 1^2
+		= \frac{225}{169} + 4 + \frac{100}{169} + 1
+		= \frac{1170}{169},
+	\end{equation}
+	\begin{equation}
+		\|b_2\| = \sqrt{\frac{1170}{169}} = \frac{\sqrt{1170}}{13}
+	\end{equation}
+	\par
+	Тогда
+	\begin{equation}
+		e_2 = \frac{b_2}{\|b_2\|}
+		= \frac{13}{\sqrt{1170}}
+		\begin{pmatrix}
+			\frac{15}{13} \\[3pt]
+			2 \\[3pt]
+			\frac{10}{13} \\[3pt]
+			1
+		\end{pmatrix}
+		=
+		\frac{1}{\sqrt{1170}}
+		\begin{pmatrix}
+			15 \\[3pt]
+			26 \\[3pt]
+			10 \\[3pt]
+			13
+		\end{pmatrix}
+	\end{equation}
+	
+	Таким образом, ортонормированный базис пространства столбцов матрицы $A$ имеет следующий вид:
+	\begin{equation}
+		e_1 = \frac{1}{\sqrt{13}} \begin{pmatrix} -2 \\ 0 \\ 3 \\ 0 \end{pmatrix}, \quad
+		e_2 = \frac{1}{\sqrt{1170}}\begin{pmatrix} 15 \\ 26 \\ 10 \\ 13 \end{pmatrix}
+	\end{equation}
+	
+	\section{Нахождение ядра матрицы}
+	Чтобы найти ядро матрицы $A$, нужно сначала найти множество решений однородной системы
+	\begin{equation}
+		\label{odn}
+		A^{*}x = 0,
+	\end{equation}
+	где матрица $A^{*}$ --- это исходная матрица $A$, приведенная ранее к ступенчатому виду[cite: 2855, 2856, 2857].
+	\par
+	Получаем систему из двух независимых уравнений, где $x_{3}$ --- единственная свободная переменная:
+	\begin{equation}
+		\begin{cases}
+			x_1 + x_3 = 0 \\
+			x_2 + 3x_3 = 0
+		\end{cases}
+	\end{equation}
+	\par
+	Введем параметр $t = x_3$, $t \in \mathbb{R}$. Тогда, выразив оставшиеся переменные через $x_3$, получаем:
+	\begin{equation}
+		\begin{cases}
+			x_1 = -t \\
+			x_2 = -3t
+		\end{cases}
+	\end{equation}
+	\par
+	Следовательно, общее решение однородной системы~\ref{odn} записывается как:
+	\begin{equation}
+		x = t 
+		\begin{pmatrix}
+			-1 \\
+			-3 \\
+			1
+		\end{pmatrix}, \quad t \in \mathbb{R}
+	\end{equation}
+	\par
+	Таким образом, ядро исходной матрицы $A$ представляет собой одномерное подпространство
+	\begin{equation}
+		\ker A = \operatorname{span}\left\{
+		\begin{pmatrix}
+			-1 \\
+			-3 \\
+			1
+		\end{pmatrix}
+		\right\}
+	\end{equation}
+	\par
+	Его базис можно задать одиночным вектором
+	\begin{equation}
+		x_0 =
+		\begin{pmatrix}
+			-1 \\
+			-3 \\
+			1
+		\end{pmatrix},
+	\end{equation}
+	то есть $\ker A = \operatorname{span}\{x_0\}$[cite: 2858, 2859].
+	
+	\section{Нахождение решения}
+	Для нахождения частного решения исходной системы методом Гаусса решим эквивалентную ей неоднородную систему:
+	\begin{equation}
+		A^{*}x = b^{*},
+	\end{equation}
+	где матрица $A^* = \begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & 3 \end{bmatrix}$ --- это исходная матрица $A$, приведенная ранее к ступенчатому виду, а $b^* = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ --- соответствующей ей преобразованный транспонированный вектор.\par
+	Записав расширенную матрицу $[A|b]$, получим систему из двух независимых уравнений, где $x_{3}$ --- единственная свободная переменная:
+	\begin{equation}
+		\begin{cases}
+			x_1 + x_3 = 1 \\
+			x_2 + 3x_3 = 1
+		\end{cases}
+	\end{equation}
+	\par
+	Введем параметр $t = x_3$, $t \in \mathbb{R}$. Тогда, выразив оставшиеся переменные через $x_3$, получаем:
+	\begin{equation}
+		\begin{cases}
+			x_1 = 1 - t \\
+			x_2 = 1 - 3t
+		\end{cases}
+	\end{equation}
+	\par
+	Примем параметр $t$ за $0$ и найдем частное решение системы:
+	\begin{equation}
+		x_{\text{част}} = 
+		\begin{pmatrix}
+			1 \\
+			1 \\
+			0
+		\end{pmatrix}
+	\end{equation}
+	\par
+	Получим получаем полное описание множества решений уравнения~\ref{ish}:
+	\begin{equation}
+		X = x_{\text{част}} \oplus \ker{A} = 
+		\begin{pmatrix}
+			1 \\
+			1 \\
+			0
+		\end{pmatrix}
+		+ \lambda
+		\begin{pmatrix}
+			-1 \\
+			-3 \\
+			1
+		\end{pmatrix}
+		, \lambda \in \mathbb{R}
+	\end{equation}
+	
+	В частности, можно указать два конкретных решения, соответствующих различным значениям параметра $\lambda$:
+	\begin{equation}
+		x_1 = 
+		\begin{pmatrix}
+			1 \\[3pt]
+			1 \\[3pt]
+			0
+		\end{pmatrix}
+		\quad (\lambda = 0), 
+		\qquad
+		x_2 =
+		\begin{pmatrix}
+			0 \\[3pt]
+			-2 \\[3pt]
+			1
+		\end{pmatrix}
+		\quad (\lambda = 1)
+	\end{equation}
+	\par
+	Эти векторы $x_1$ и $x_2$ являются решениями уравнения~\ref{ish} и как векторы пространства $\mathbb{R}^3$ линейно независимы[cite: 2860, 2861].
+	
+	\section{Графическое представление}
+	На рисунке~\ref{ris1} представлено геометрическое изображение множества решений системы~\ref{ish} в пространстве $\mathbb{R}^{3}$:
+	\begin{itemize}
+		\item система координат \textcolor{blue}{$Oxyz$} в пространстве $\mathbb{R}^{3}$ (\textcolor{blue}{синий цвет})[cite: 2862];
+		\item базисный вектор \textcolor{green}{$x_{0}$} $= (-1, -3, 1)^{T}$ ядра матрицы $A$ (\textcolor{green}{зелёный цвет})[cite: 2863];
+		\item линейно независимые векторы-решения \textcolor{red}{$x_{1}$} $= (1, 1, 0)^{T}$ и \textcolor{red}{$x_{2}$} $= (0, -2, 1)^{T}$ (\textcolor{red}{красный цвет})[cite: 2864];
+		\item условно показана \textcolor{yellow!70!black}{часть плоскости $\Pi$} $= \operatorname{span}\{x_0, x_1\}$, проходящей через вектор $x_1$ и порождённой векторами $x_1$ и $x_0$ (\textcolor{yellow!70!black}{светло-жёлтый цвет})[cite: 2865];
+		\item множество всех решений $ \textcolor{magenta}{x} = x_1 + \lambda x_{0}, \quad \lambda \in \mathbb{R},$ изображено в виде прямой линии (\textcolor{magenta}{пурпурный цвет})[cite: 2866].
+	\end{itemize}
+	\begin{figure}[H]
+		\centering
+		\begin{center}
+			\tdplotsetmaincoords{60}{150}
+			\begin{tikzpicture}[
+				scale=3.5,
+				tdplot_main_coords,
+				axis/.style={-{Stealth[length=3mm]},blue,ultra thick},
+				axis reverse/.style={-,blue,ultra thick,dashed},
+				vector/.style={-{Stealth[length=3mm]},very thick},
+				proj/.style={dashed,thick}
+				]
+				\coordinate (O) at (0,0,0);
+				
+				\coordinate (x0) at (-1,-3,1);
+				\coordinate (x1) at (1,1,0);
+				\coordinate (x2) at (0,-2,1);
+				\coordinate (p0) at (0,0,0);
+				\coordinate (p1) at (2,2,0);
+				\coordinate (p2) at (0.4,-2.8,1.6);
+				\filldraw[line width=1pt, fill=yellow!15, tension=0.6]
+				plot[smooth cycle] coordinates{(p0) (p1) (p2)};
+				\draw[axis] (0,0,0) -- (1.8,0,0) node[anchor=north east]{$x_1$};
+				\draw[axis reverse] (0,0,0) -- (-1.5,0,0);
+				
+				\draw[axis] (0,0,0) -- (0,2.5,0) node[anchor=west]{$x_2$};
+				\draw[axis reverse] (0,0,0) -- (0,-3.5,0);
+				
+				\draw[axis] (0,0,0) -- (0,0,1.8) node[anchor=south]{$x_3$};
+				\draw[axis reverse] (0,0,0) -- (0,0,-0.8);
+				\draw[vector,green!80!black] (O) -- (x0)
+				node[above left] {$\mathbf{x}_{0}$};
+				\draw[vector,red] (O) -- (x1)
+				node[above right] {$\mathbf{x}_{1}$};
+				\draw[vector,red] (O) -- (x2)
+				node[left] {$\mathbf{x}_{2}$};
+				\coordinate (L1) at (1.4,2.2,-0.4);
+				\coordinate (L2) at (-0.2,-2.6,1.2);
+				\draw[ultra thick,magenta] (L1) -- (L2);
+				
+				\draw[proj,green!80!black] (x0) -- (-1,0,0)
+				node[below right,blue] {\scriptsize$-1$};
+				\draw[proj,green!80!black] (x0) -- (0,-3,0)
+				node[left,blue] {\scriptsize$-3$};
+				\draw[proj,green!80!black] (x0) -- (0,0,1)
+				node[right,blue] {\scriptsize$1$};
+				
+				\draw[proj,red] (x1) -- (1,0,0)
+				node[below right,blue] {\scriptsize$1$};
+				\draw[proj,red] (x1) -- (0,1,0)
+				node[right,blue] {\scriptsize$1$};
+				\draw[proj,red] (x1) -- (0,0,0)
+				node[below right,blue] {\scriptsize$0$};
+				
+				\draw[proj,red] (x2) -- (0,-2,0)
+				node[below,blue] {\scriptsize$-2$};
+				\draw[proj,red] (x2) -- (0,0,1)
+				node[right,blue] {\scriptsize$1$};
+			\end{tikzpicture}
+		\end{center}
+		\caption{Геометрическое представление множества решений системы~\ref{ish}}
+		\label{ris1}
+	\end{figure}
+	
+	\newpage
+	\ssr{ЗАКЛЮЧЕНИЕ}
+	
+	В работе исследовано множество решений системы $A x = b$ с использованием теоремы Кронекера-Капелли, метода Гаусса и анализа структуры матрицы $A$. Показано, что система совместна и имеет бесконечно много решений. Результаты оформлены средствами \LaTeX[cite: 2875, 2876].
+	
+	Также были выполнены все задачи:\par
+	\begin{enumerate}
+		\item представлена строгая математическая формулировка задачи[cite: 2877];
+		\item даны основные определения и приведено теоретическое введение, необходимое для анализа системы линейных уравнений[cite: 2878];
+		\item проверены и прокомментированы условия существования решений системы $A x = b$[cite: 2879];
+		\item выполнено пошаговое приведение расширенной матрицы к ступенчатому виду и получено частное решение[cite: 2880];
+		\item найден ортонормированный базис пространства столбцов $\operatorname{col}(A)$ методом ортогонализации Грамма-Шмидта[cite: 2881];
+		\item средствами \TeX\ выполнена графическая визуализация решений и приведён соответствующий рисунок[cite: 2882];
+		\item приведён листинг исходного кода в системе \LaTeX\, использованного при оформлении работы[cite: 2883].
+	\end{enumerate}
+	\addcontentsline{toc}{chapter}{СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ}
+	\begin{thebibliography}{}
+		\bibitem{lit1} Канатников, А. Н., Крищенко, А. П. \textit{Линейная алгебра: Учеб. для вузов}. --- М.: Изд-во МГТУ им. Н. Э. Баумана, 2002[cite: 2883, 2884].
+		\bibitem{lit2} Кострикин, А. И. \textit{Введение в алгебру. Часть II. Линейная алгебра: Учебник для вузов}. --- М.: Физматлит, 2000[cite: 2884, 2885, 2886].
+	\end{thebibliography}
+	
+	\newpage
+	\newcommand{\application}[1]{%
+		\ssr{ПРИЛОЖЕНИЕ #1}%
+		\setcounter{section}{0}%
+		\renewcommand{\thelstlisting}{#1.\arabic{lstlisting}}%
+	}
+	\application{A}
+	\par
+	В листинге~\ref{ris2} приведен код на \LaTeX для построения геометрического представления множества решений[cite: 2886].
+	
+	\begin{lstlisting}[language={[LaTeX]TeX},
+		caption={LaTeX-код построения графического представления множества решений},
+		label={ris2},
+		breaklines=true,
+		frame=single,
+		framerule=0.6pt,
+		xleftmargin=0pt,
+		breaklines=true,
+		framexleftmargin=0pt,
+		basicstyle=\ttfamily\small
+		]
+\begin{figure}[H]
+\centering
+\tdplotsetmaincoords{60}{150}
+\begin{tikzpicture}[
+scale=3.5,
+tdplot_main_coords,
+axis/.style={-{Stealth[length=3mm]},blue,ultra thick},
+axis reverse/.style={-,blue,ultra thick,dashed},
+vector/.style={-{Stealth[length=3mm]},very thick},
+proj/.style={dashed,thick}
+]
+\coordinate (O) at (0,0,0);
+
+\coordinate (x0) at (-1,-3,1);
+\coordinate (x1) at (1,1,0);
+\coordinate (x2) at (0,-2,1);
+
+\coordinate (p0) at (0,0,0);
+\coordinate (p1) at (2,2,0);
+\coordinate (p2) at (0.4,-2.8,1.6);
+\filldraw[line width=1pt, fill=yellow!15, tension=0.6]
+plot[smooth cycle] coordinates{(p0) (p1) (p2)};
+
+\draw[axis] (0,0,0) -- (1.8,0,0) node[anchor=north east]{$x_1$};
+\draw[axis reverse] (0,0,0) -- (-1.5,0,0);
+\draw[axis] (0,0,0) -- (0,2.5,0) node[anchor=west]{$x_2$};
+\draw[axis reverse] (0,0,0) -- (0,-3.5,0);
+
+\draw[axis] (0,0,0) -- (0,0,1.8) node[anchor=south]{$x_3$};
+\draw[axis reverse] (0,0,0) -- (0,0,-0.8);
+\draw[vector,green!80!black] (O) -- (x0)
+node[above left] {$\mathbf{x}_{0}$};
+\draw[vector,red] (O) -- (x1)
+node[above right] {$\mathbf{x}_{1}$};
+\draw[vector,red] (O) -- (x2)
+node[left] {$\mathbf{x}_{2}$};
+\coordinate (L1) at (1.4,2.2,-0.4);
+\coordinate (L2) at (-0.2,-2.6,1.2);
+\draw[ultra thick,magenta] (L1) -- (L2);
+
+\draw[proj,green!80!black] (x0) -- (-1,0,0)
+node[below right,blue] {\scriptsize$-1$};
+\draw[proj,green!80!black] (x0) -- (0,-3,0)
+node[left,blue] {\scriptsize$-3$};
+\draw[proj,green!80!black] (x0) -- (0,0,1)
+node[right,blue] {\scriptsize$1$};
+
+\draw[proj,red] (x1) -- (1,0,0)
+node[below right,blue] {\scriptsize$1$};
+\draw[proj,red] (x1) -- (0,1,0)
+node[right,blue] {\scriptsize$1$};
+\draw[proj,red] (x1) -- (0,0,0)
+node[below right,blue] {\scriptsize$0$};
+
+\draw[proj,red] (x2) -- (0,-2,0)
+node[below,blue] {\scriptsize$-2$};
+\draw[proj,red] (x2) -- (0,0,1)
+node[right,blue] {\scriptsize$1$};
+\end{tikzpicture}
+\end{figure}
+	\end{lstlisting}
+\end{document}
